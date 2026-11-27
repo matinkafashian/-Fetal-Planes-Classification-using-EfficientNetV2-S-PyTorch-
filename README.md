@@ -20,6 +20,6 @@ There are no standalone `train.py` or `test.py` scripts. Run the notebook itself
 
 ## Interpreting results
 
-Results in the notebook are saved historical outputs, not a new reproduction of training. The resume reports 94.68% test accuracy on the supplied 3,725-image test split, with 7,437 training images. Inspect the notebook outputs alongside that claim.
+Results in the notebook are saved historical outputs, not a new reproduction of training. Refer to the notebook for the recorded evaluation results on the supplied test split.
 
 The code uses grayscale-to-RGB conversion, image augmentation for training, and deterministic resize/center-crop transforms for validation and test. It does not establish patient independence across the supplied splits or clinical generalization. A fixed training seed, dependency lockfile, per-class metrics and patient-level split audit would improve reproducibility. No performance guarantee is made for new datasets.
