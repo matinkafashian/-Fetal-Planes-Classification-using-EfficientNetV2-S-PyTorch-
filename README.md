@@ -33,3 +33,16 @@ There are no standalone `train.py` or `test.py` scripts. Run the notebook itself
 Results in the notebook are saved historical outputs, not a new reproduction of training. Refer to the notebook for the recorded evaluation results on the supplied test split.
 
 The code uses grayscale-to-RGB conversion, image augmentation for training, and deterministic resize/center-crop transforms for validation and test. It does not establish patient independence across the supplied splits or clinical generalization. A fixed training seed, dependency lockfile, per-class metrics and patient-level split audit would improve reproducibility. No performance guarantee is made for new datasets.
+
+
+## How to read the experiment
+
+```mermaid
+flowchart LR
+A[Training images] --> B[Fit model] --> C[Evaluate on validation split]
+C --> D[Select checkpoint] --> E[Evaluate on test split]
+```
+
+In the [saved experiment](Fetal_Planes_DB.ipynb), the unit of evaluation is an image. The reported 94.68% test accuracy describes six-way plane classification across 3,725 test images. To assess generalization to new patients, first check whether patient IDs overlap across splits, then report class-level errors on a patient-disjoint holdout. The notebook was inspected without retraining.
+
+[Reviewed source revision 6a00ff8](https://github.com/matinkafashian/-Fetal-Planes-Classification-using-EfficientNetV2-S-PyTorch-/tree/6a00ff88af54d93e26a8c221da01d3d8ddbd5efb)
