@@ -2,6 +2,16 @@
 
 Notebook project using an ImageNet-pretrained EfficientNetV2-S model and PyTorch to classify six categories in the supplied Fetal Planes DB dataset. This is a dataset experiment, not a clinically validated diagnostic system.
 
+## Recorded results
+
+| Dataset split | Images | Accuracy |
+| --- | ---: | ---: |
+| Training | 7,437 | — |
+| Validation (best checkpoint) | 1,238 | 95.72% |
+| Test | 3,725 | 94.68% |
+
+The [notebook](./Fetal_Planes_DB.ipynb) records a six-class experiment on 12,400 images. The test score uses the checkpoint selected on validation accuracy. Patient independence across splits has not been established. These results do not establish clinical performance.
+
 ## Repository contents
 
 - `Fetal_Planes_DB.ipynb`: data inspection, training, validation and test evaluation.
